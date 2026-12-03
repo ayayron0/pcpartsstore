@@ -1,0 +1,111 @@
+Request,Method,HTTP,Passed assertions,Failed assertions,Duration ms,Request ID
+01 | API running → 200,GET,200,4,0,88,15305f4582ecefee
+02 | T03: parts list and pagination → 200,GET,200,4,0,24,71fe4dc9a3ea05e5
+03 | T01: existing part matches list → 200,GET,200,4,0,13,19cbd2b2949d5032
+04 | T02: missing part → 404,GET,404,4,0,11,96c8abb0085ecd48
+05 | T04: empty search result → 200,GET,200,4,0,12,a2b88f70fd298f21
+06 | T05: invalid sort → 400,GET,400,4,0,10,07e96d0daebf05e3
+07 | Unknown query parameter → 400,GET,400,4,0,11,976da72f57ef8ed8
+08 | Search and category filter → 200,GET,200,4,0,13,47cf18e76015bbcc
+09 | Brands list → 200,GET,200,4,0,18,4249f3f2fed07043
+10 | Brand detail → 200,GET,200,3,0,10,ca6de2a214e5870f
+11 | Missing brand → 404,GET,404,4,0,14,d01921ef5d719e31
+12 | T06: anonymous orders → 401,GET,401,4,0,13,52acac4432604e3b
+13 | Anonymous session → 401,GET,401,4,0,10,63965910a18d4b0b
+14 | Anonymous brand write → 401,POST,401,4,0,11,1abaabaee162cde3
+15 | Unknown endpoint → 404,GET,404,4,0,10,affde6c3a2cb78ac
+16 | Unsupported method → 405,PUT,405,4,0,9,20680a6488903772
+17 | Accept XML rejected → 406,GET,406,4,0,9,38eca3d92d179ed6
+18 | XML request body rejected → 415,POST,415,4,0,9,7a9c9fc9fef36064
+19 | Malformed JSON → 400,POST,400,4,0,20,c8830916847e29dd
+20 | Missing login fields → 422,POST,422,4,0,11,9ce4de8a384d7ef5
+21 | Wrong password → 401,POST,401,4,0,223,fe734eb1311ae164
+22 | Invalid registration email → 422,POST,422,4,0,10,84f93541566b7dfe
+23 | Short password → 422,POST,422,4,0,11,dd0b00da993ec759
+24 | Register second customer → 201,POST,201,3,0,233,d3936aeda9b8414f
+25 | Duplicate email rejected → 409,POST,409,4,0,278,08469c209e77b9c1
+26 | Disposable account for DELETE demonstration → 201,POST,201,3,0,225,96fc8146b322bf54
+27 | Customer login → 200,POST,200,4,0,221,b0fac67e1829da9e
+28 | Admin login → 200,POST,200,4,0,238,5e5c06504ceef8a4
+29 | Second customer login → 200,POST,200,4,0,214,f8735531ec7f72ce
+30 | Restore customer session → 200,GET,200,4,0,11,6f07d55ef25cffd6
+31 | Restore independent admin session → 200,GET,200,4,0,9,4be006a61ab8fc1c
+32 | Own user detail → 200,GET,200,4,0,10,9c500a8848f06e14
+33 | T07: another customer profile denied → 403,GET,403,4,0,10,4ba2ffe0ac6ee32c
+34 | Other profile update denied → 403,PATCH,403,4,0,9,86b95f97220ea651
+35 | Customer cannot list all users → 403,GET,403,4,0,10,02c4d561420824f7
+36 | Customer cannot delete users → 403,DELETE,403,4,0,9,b4d4992dfd227a06
+37 | Cannot promote own role → 422,PATCH,422,4,0,10,4a889d93d28aac99
+38 | Own profile update → 200,PATCH,200,3,0,10,ddb26182f8eb8db9
+39 | Profile update persisted → 200,GET,200,4,0,12,cc0b27fe5745f75c
+40 | Restore original profile name → 200,PATCH,200,3,0,10,5b3f0d983bd429af
+41 | T08: customer brand write denied → 403,POST,403,4,0,12,b9bf6c1080b09607
+42 | T08: admin missing CSRF denied → 403,POST,403,4,0,13,657c58964ef5db78
+43 | T08: admin incorrect CSRF denied → 403,POST,403,4,0,9,d1ffb181d5125735
+44 | T08: valid admin creates brand → 201,POST,201,3,0,9,b81f01a43d685fd2
+45 | Admin PATCH brand → 200,PATCH,200,3,0,10,8f0e11010de82110
+46 | Admin PUT brand → 200,PUT,200,3,0,10,51ab1b833a8dbd03
+47 | Brand replacement persisted → 200,GET,200,4,0,8,6d808e272b6024f2
+48 | Invalid brand input → 422,POST,422,4,0,10,ba34bc52eb785da4
+49 | Admin creates disposable part → 201,POST,201,3,0,9,c1dbc847954e4af1
+50 | Referenced brand deletion blocked → 409,DELETE,409,4,0,9,066f12af96f33f7b
+51 | Referenced brand still exists → 200,GET,200,3,0,9,0e96cc78406e597b
+52 | Referenced part still exists → 200,GET,200,3,0,9,c4e1530d83588c02
+53 | Admin PATCH part price → 200,PATCH,200,3,0,9,ef5124c4087da5f2
+54 | Admin PUT part → 200,PUT,200,3,0,9,1579b3aac64d1022
+55 | Part replacement persisted → 200,GET,200,4,0,8,bb4662b1a4f11685
+56 | Part price validation → 422,POST,422,4,0,9,28f5e0f9b55df273
+57 | Nonexistent brand rejected on creation → 409,POST,409,4,0,8,8ec65f0c4764e145
+57b | Nonexistent brand rejected on replacement → 409,PUT,409,4,0,10,664b15bfc3bfae5d
+57c | Rejected replacement preserves original row → 200,GET,200,2,0,8,37b65cc7944b8e01
+58 | Admin deletes disposable part → 200,DELETE,200,3,0,10,6314b7ed7be8f87e
+59 | Deleted part is missing → 404,GET,404,4,0,12,5caf0f20ff80813d
+60 | Admin lists users → 200,GET,200,4,0,10,bbf68b8a2cb98004
+61 | Admin reads another user → 200,GET,200,3,0,10,89c0e2b1b77bc82c
+62 | Admin deletes disposable user → 200,DELETE,200,3,0,8,ff64864b63d238c1
+63 | Deleted user missing → 404,GET,404,4,0,10,bc736aed86f6737a
+64 | Admin creates a deletable brand → 201,POST,201,3,0,9,7e41f719d599c26b
+65 | Admin deletes unreferenced brand → 200,DELETE,200,3,0,9,e3c944623e98f532
+66 | Deleted brand is missing → 404,GET,404,4,0,8,ea10edddceede8aa
+67 | Create checkout-only component → 201,POST,201,3,0,9,d7ccf7ac2f2850cf
+68 | Checkout creates one order → 201,POST,201,4,0,10,411d93cdfd7a7769
+69 | Repeat checkout returns same order → 200,POST,200,4,0,9,ff42d0880cd06f92
+70 | Same key with changed cart rejected → 409,POST,409,4,0,10,f1efc347f0a7f658
+71 | Own order and saved totals → 200,GET,200,4,0,10,7c9ad5abc84fddd1
+72 | Customer orders list → 200,GET,200,4,0,10,90991373a98d0103
+73 | Empty order status filter → 200,GET,200,4,0,9,338e85430376ae5b
+74 | Customer cannot change order status → 403,PATCH,403,4,0,9,4a597efabb1c23da
+75 | Second user cannot view order → 403,GET,403,4,0,9,1ba2d9b814fc234f
+76 | Second user cannot delete order → 403,DELETE,403,4,0,8,896ae908ea65c51a
+77 | Own order with items cannot be deleted → 409,DELETE,409,4,0,9,a9e340e052a07f77
+78 | Order remains after rejected deletion → 200,GET,200,3,0,9,6cf89f9581ff14e9
+79 | Reject supplied owner or price → 422,POST,422,4,0,8,d3df216297d41f18
+80 | Reject empty cart → 422,POST,422,4,0,8,052494a28ba98416
+81 | Reject duplicate item IDs → 422,POST,422,4,0,8,ff365d51faed5e46
+82 | Reject zero quantity → 422,POST,422,4,0,7,f4a8c15ddb978c7c
+83 | Missing item rolls back entire checkout → 409,POST,409,4,0,10,d8ba81343bfde224
+84 | Corrected retry succeeds with failed key → 201,POST,201,3,0,9,afa4b6451cc40171
+85 | Admin changes current component price → 200,PATCH,200,3,0,9,39a49cb4424d7d28
+86 | Historical order total stays unchanged → 200,GET,200,4,0,9,307f16f5461ffa54
+87 | Restore demo component price → 200,PATCH,200,3,0,9,10baa4238d91d08a
+88 | Purchased component deletion blocked → 409,DELETE,409,4,0,9,0bb58d175c6b4112
+89 | Admin can read customer order → 200,GET,200,3,0,10,6798fa63bb95f41a
+90 | Admin updates order status → 200,PATCH,200,3,0,9,8bf32a5fd3a2c18e
+91 | Customer sees saved status → 200,GET,200,4,0,9,1d8c7425076586a0
+92 | Admin filters orders → 200,GET,200,3,0,9,d7028a3e2ff7a7ea
+93 | Cannot delete customer with orders → 409,DELETE,409,4,0,9,a3765d1cf35db483
+94 | Missing order → 404,GET,404,4,0,8,599000d4f6ee57d9
+95 | Invalid order ID → 400,GET,400,4,0,9,d710e874dee4e3dd
+96 | Invalid order status → 422,PATCH,422,4,0,8,95547e0d2e0e2364
+97 | CAD to USD conversion → 200,GET,502,2,2,3020,7140cff6fbe869ab
+98 | Unsupported currency → 400,GET,400,4,0,15,1b2906fce7728c22
+99 | Missing part conversion → 404,GET,404,4,0,9,69c32e1834c92fc2
+100 | Conversion does not mutate CAD price → 200,GET,200,4,0,9,70e28b15ab0f363b
+101 | Logout denied without CSRF → 403,POST,403,4,0,9,dcd553f59e0d70bc
+102 | Session remains after rejected logout → 200,GET,200,3,0,10,3c3d0f28b3acad5f
+103 | Customer logout → 200,POST,200,3,0,11,84703cb99dfbb808
+104 | Old customer cookie now rejected → 401,GET,401,4,0,8,37c1b74bc3f80f0a
+105 | Admin session is still separate → 200,GET,200,3,0,8,49c2dde3e8160219
+106 | Second customer logout → 200,POST,200,3,0,17,eb2516e4f86b428d
+107 | Admin logout → 200,POST,200,3,0,9,acd8eae3fd3bc95c
+108 | Old admin cookie now rejected → 401,GET,401,4,0,9,a623409089e3afa0
