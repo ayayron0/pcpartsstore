@@ -1,61 +1,66 @@
-# DoubleBolt Build 3 QA Report
+# DoubleBolt — Final Build QA
 
-## 1. Execution identity
+**Core API checks passed. Live currency conversion timed out during the collection
+run and succeeded during the subsequent recovery check.**
 
-| Field | Recorded value |
-|---|---|
-| Project | DoubleBolt PC Parts Store API |
-| Build | Build 3: authentication/security and QA readiness |
-| API contract | OpenAPI API version 1.1.0 |
-| Assessed commit/tag | Not recorded in this report |
-| Tester | Project team |
-| Test date | 2026-11-19 (report preparation date; individual execution timestamps were not recorded) |
-| Environment | Local Windows/Wampoon with Apache and MariaDB; exact versions were not recorded |
-| Base URL | `http://localhost/pcpartsstore` |
-| Data | Synthetic/local database records |
-| Tools | Postman, browser, and phpMyAdmin/MariaDB; exact versions were not recorded |
+| Check | Actual result |
+| --- | --- |
+| API collection | 110 requests; 405 of 407 assertions passed |
+| Remaining assertions | Two checks on one live currency request received safe 502 instead of 200 |
+| Database and failure checks | 20/20 passed |
+| Live conversion recovery | 200; real Frankfurter response recorded |
+| Concurrency | Independent sessions returned 201 and 200 for the same order; one order/item set in the database |
+| Rollback | Unavailable item returned 409; zero failed-key orders and zero orphan items |
+| Database lock timeout | 503 with Retry-After: 1; rollback confirmed; retry succeeded after lock release |
 
-## 2. Focused test cases
+## Evidence
 
-These cases cover DoubleBolt’s key risks: retrieving correct data, handling missing and empty results, and enforcing access controls. Use synthetic data only. Do not record passwords, session cookies, or CSRF tokens.
+- **[Open the visual results](qa/results.html)** — download/open this HTML file in a browser.
+- [All requests and assertions](qa/results.json) — actual redacted execution data,
+  supplemental responses and database query results.
+- [Request summary spreadsheet](qa/requests.csv).
+- [Postman collection](postman/DoubleBolt.postman_collection.json) and
+  [local environment](postman/DoubleBolt.local.postman_environment.json).
 
-“Pass (reported)” means the tester said the case was tested and looked good. The supporting response, database evidence, and assessed commit were not supplied, so these are not independently verified passes.
+## Required QA cases
 
-| Case | Requirement / expected observation | Actual observation and evidence | Status |
-|---|---|---|---|
-| T01 | Existing part: `GET /parts/{known_part_id}` returns 200; ID, name, category, brand ID, and price match the synthetic database row. | Tester reports the case was tested and looked good; exact response and saved evidence were not supplied. | Pass (reported) |
-| T02 | Missing part: `GET /parts/{absent_part_id}` returns 404 with the documented JSON error; database remains unchanged. | Tester reports the case was tested and looked good; exact response and saved evidence were not supplied. | Pass (reported) |
-| T03 | Populated collection: `GET /parts?page=1&limit=5&sort=id&direction=asc` returns 200 with `metadata` and array-valued `data`; rows and metadata match the database. | Tester reports the case was tested and looked good; exact response and saved evidence were not supplied. | Pass (reported) |
-| T04 | Empty collection selection: `GET /parts?search=<term_with_no_match>` returns 200 with `data: []` and zero matching items in metadata. | Tester reports the case was tested and looked good; exact response and saved evidence were not supplied. | Pass (reported) |
-| T05 | Invalid query: `GET /parts?sort=not_allowed` returns 400 with a safe JSON error and no SQL details. | Tester reports the case was tested and looked good; exact response and saved evidence were not supplied. | Pass (reported) |
-| T06 | Missing authentication: remove the session cookie, then request `GET /orders`; expect 401 and no order data. | Tester reports the case was tested and looked good; an earlier observation was 401. Response export and run details were not supplied. | Pass (reported) |
-| T07 | Object permission: as a customer, request `GET /users/{other_customer_id}`; expect 403 under the ownership policy and no disclosure. | Tester reports the case was tested and looked good; exact response and saved evidence were not supplied. | Pass (reported) |
-| T08 | Role/CSRF and database state: a customer attempts an admin-only write; an admin attempts without CSRF; then the admin retries with valid CSRF. Expect 403 and no mutation for the first two, then success and a matching database row. | Tester reports the case was tested and looked good; exact response and saved evidence were not supplied. | Pass (reported) |
+| Case | Observation | Result |
+| --- | --- | --- |
+| T01 Existing part | 200; name and CAD price matched the queried database row | PASS |
+| T02 Missing part | 404 with a safe JSON error | PASS |
+| T03 Populated collection | 200 with array data, bounded page size and pagination metadata | PASS |
+| T04 Empty collection | 200, empty data array and zero matching items | PASS |
+| T05 Invalid query | Unsupported sort returned 400 | PASS |
+| T06 Authentication | Anonymous order request returned 401 | PASS |
+| T07 Ownership | Another customer's profile/order returned 403; forbidden update preserved the row | PASS |
+| T08 Role and CSRF | Customer write and admin-without-CSRF returned 403 without mutation; valid admin write succeeded | PASS |
 
-## 3. Evidence and defect log
+## Other verified behavior
 
-The tester reports that the cases were exercised and looked good. No request/response exports, screenshots, database observations, or individual execution timestamps were supplied. Save those when available; redact secrets and personal data.
+Registration, duplicate-email handling, login/session/logout, admin CRUD, JSON
+406/415/400/422 responses, valid-brand references, foreign-key-protected deletion,
+checkout quantity/owner/price validation, identical retries, changed-cart conflicts,
+saved purchase prices, order status permissions and password hash storage passed.
+Controlled connection failure, malformed rate data, negative rates, HTTP 429 and
+upstream delay returned safe 502 responses. Test-only upstream settings were restored.
+The API contract covers 26 operations; all were exercised by the collection.
 
-| Defect | Case | Impact / severity | Priority | Owner | Correction commit | Retest / regression evidence |
-|---|---|---|---|---|---|---|
-| No defect has been formally logged in this report. | — | — | — | — | — | — |
+## Execution record and limits
 
-## 4. Known limitations and scope gaps
+- Collection executed from **2026-12-03T03:34:23.052000+00:00** to **2026-12-03T03:34:30.269000+00:00**.
+- December 2, 2026 in America/Toronto; timestamps above use UTC.
+- Runner: **Newman 6.2.3**, executing a Postman collection.
+- Environment: **Debian 13, PHP 8.4.27, MariaDB 11.8.9**, PHP development server with
+  four workers. This was an isolated database initialized from the project seed.
+- Assessed application commit: `dfcf55b69aac5a7cab68ec54c93964f40cf303d1` (same API source as the tested copy; later commits add documentation).
+- Original source base: `07606c8b2038426b2be125b390396d7678dcfd14`.
+- Assessed controller SHA-256: `81f346fdec4915f27b5176496395732b3de7ca2aea9f05b1f8afc2282f45b713`.
+- Session cookies, CSRF values and passwords are redacted from shared results.
+  The published Postman environment has blank password fields; enter credentials locally.
 
-| Item | Current status and risk |
-|---|---|
-| Order DELETE authorization | The previously shared `OrdersController` DELETE method showed session/CSRF routing but no ownership/admin check in the method. Verify the current controller enforces the intended policy before claiming object-level authorization is complete. |
-| API representations | The middleware and OpenAPI contract are JSON-only. XML/YAML remain out of scope only if the team did not agree to support them. |
-| QA evidence and assessed commit | The tester reports all eight cases looked good, but response exports, database observations, execution timestamps, and the assessed commit SHA were not supplied. The results are reported, not independently reproducible from this report yet. |
-
-## 5. QA conclusion and release decision
-
-**QA decision: Evidence incomplete; no independently verified pass claim is made.** The tester reports eight cases passed, but supporting evidence and the assessed commit were not recorded. The earlier 401 observation for unauthenticated `GET /orders` is included as a reported result.
-
-Before presenting a verified QA result, record the actual responses, verify database state for writes, identify the assessed commit, and review Order DELETE authorization. Record any remaining not-run or blocked work and any risk accepted by the team.
-
-## 6. Reproduction handoff
-
-Teammate review completed. Submitted commit SHA: not provided in the QA details shared here.
-
-The project is expected to run locally at `http://localhost/pcpartsstore` under Wampoon/Apache with MariaDB. Exact runtime versions, seed/import commands, and Postman collection/environment details were not provided, so a teammate will still need those repository-specific instructions to reproduce the cases. Coordinate completion with the teammate responsible for release instructions.
+This report records API/database tests; it does not claim a fresh Windows/Wampoon,
+browser/mobile UI or deployed-server test. Deliberate lock-timeout testing passed;
+a deliberate deadlock was not injected. The external live service remains a dependency
+and should be checked on the classroom connection. Testing-only client pages are
+outside the storefront release scope. No all-green claim is made for the two
+live-conversion assertions in the collection run.
