@@ -101,25 +101,19 @@ See `docs/openapi.yaml` for request schemas, query parameters and responses.
 Commit the SQL seed, product images, source files and Composer lockfile.
 `backend/vendor/` is ignored and is restored by Composer.
 
-## Verification and remaining work
+## Testing and final demo
 
-Local test results are recorded in `docs/build-3-checks.md` and
-`docs/build-3-security-checks.md`. Earlier checkout evidence uses IDs and prices
-from before the clean database reset; those values do not describe the current seed.
-The QA report also contains earlier findings that need reconciliation with the
-current implementation.
+- [Final Build QA report](docs/QA-Build-3-Report.md)
+- [Visual results](docs/qa/results.html) — download and open in a browser.
+- [Postman collection](docs/postman/DoubleBolt.postman_collection.json)
+- [Postman local environment](docs/postman/DoubleBolt.local.postman_environment.json)
 
-The uploaded project passed syntax checks for 23 application PHP files and 11
-JavaScript files. All 48 seeded image paths exist and the image files decode.
-These checks do not replace a full browser and API regression against Wampoon.
+Import both Postman files, select **DoubleBolt — Wampoon local**, and run folders
+00–08 in order. The collection uses separate sessions and captures IDs/CSRF values.
+It creates synthetic demo records without resetting the database. The older `client/`
+pages are testing tools; `store/` is the customer storefront.
 
-Before final submission:
-
-- Update the older `client/` management pages to send CSRF tokens and use the
-  current checkout request format.
-- Run the final regression against the clean seed and record the assessed commit.
-- Update the QA report and capture any remaining required evidence.
-- Complete any deferred visual polish. Deliberate database lock-timeout/deadlock
-  injection has not been tested.
-
-Final submitted commit SHA: pending.
+The recorded isolated run exercised 110 requests. Core checks passed; live exchange
+rates timed out during that run and succeeded in the later recovery check. See the
+QA report for exact counts, evidence, tested source identity and environment limits.
+Use the same project files on Wampoon and confirm the local setup before presenting.
