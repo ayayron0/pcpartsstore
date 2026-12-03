@@ -1,39 +1,21 @@
-# Security Plan
+# Security policy — implemented Build 3 behavior
 
-Authentication and authorization will be implemented in Build 3.
-The rules below are planned and are not enforced yet.
+- Visitors may read parts/brands and register customer accounts.
+- Login uses PHP sessions and password_verify; registration stores password hashes.
+- Login regenerates the session ID and issues a fresh CSRF token. Cookies use HttpOnly,
+  SameSite=Lax and the /pcpartsstore path, with Secure enabled when HTTPS is detected.
+- Parts/brands writes require admin permission and the matching session CSRF token.
+- Listing/deleting users requires admin permission. Customers may read/update their
+  own profile, limited to first_name, last_name and email; role changes are rejected.
+- Customers see/create their own orders; admins may read all orders and change status.
+  Creation takes ownership and prices from the server, using a transaction and
+  per-user checkout key to prevent duplicate orders.
+- Customers may delete their own empty orders; admins may delete any empty order.
+  Orders with items cannot be deleted and return 409. This states actual code policy.
+- Protected mutations require X-CSRF-Token; missing authentication returns 401 and
+  permission/CSRF failures return 403. Public registration/login are separate flows.
+- Logout destroys the session. Request logs record request ID, method, path, status
+  and duration without request bodies, cookies, passwords or CSRF tokens.
 
-## Roles
-
-- Visitor: view parts and brands.
-- Customer: view and update their own profile and view/create their own orders.
-- Admin: manage parts, brands, users and order statuses.
-
-## Access and ownership
-
-- Parts and brands GET routes will be public.
-- Parts and brands write operations will require an admin.
-- User registration will be public.
-- Listing or deleting users will require an admin.
-- Customers will only access their own profile and orders.
-- Customers cannot change shipping statuses or delete orders.
-- The server will use the session's user ID instead of trusting a submitted user_id.
-
-## Login
-
-- Use PHP sessions for login and logout.
-- Store password hashes, never plain-text passwords.
-- Public registration will create customer accounts only.
-- Return 401 when login is required and 403 when permission is denied.
-- Protect state-changing requests against CSRF.
-- Use secure session-cookie settings and restrict CORS for deployment.
-
-## Logging
-
-Request logs contain the request ID, method, path, status and duration.
-Do not log passwords, cookies or request bodies.
-
-## Build 3 checks
-
-Test login/logout, admin restrictions and customer ownership.
-Confirm one customer cannot access another customer's records.
+See QA-Build-3-Report.md for actual verified results, limitations and environment.
+Cross-origin/deployment configuration still needs validation on the deployed server.

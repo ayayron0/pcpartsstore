@@ -201,6 +201,12 @@ paths:
                   type: number
                   example: 481.96
       responses:
+        '409':
+          description: The selected brand no longer exists; no part is created or replaced.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -386,6 +392,12 @@ paths:
                   example: 596.98
                   minimum: 0
       responses:
+        '409':
+          description: The selected brand no longer exists; no part is created or replaced.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -1552,6 +1564,12 @@ components:
           type: string
           description: MariaDB DECIMAL returned by PDO as a string.
           example: "749.99"
+        description:
+          type: [string, 'null']
+          description: Product description from the catalog.
+        image_url:
+          type: [string, 'null']
+          description: Product image path relative to the API base.
     PartList:
       type: object
       required:
@@ -1775,4 +1793,5 @@ components:
             error: Validation Failed
             details:
               name: Name is required and must be a string.
+
 

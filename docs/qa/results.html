@@ -1,0 +1,498 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DoubleBolt · Final API Results</title><style>
+:root{color-scheme:light;--ink:#1b2430;--muted:#5d6978;--line:#dde3e9;--yellow:#f3c91c}*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:var(--ink);font:15px/1.6 Arial,sans-serif}main{max-width:1160px;margin:auto;padding:44px 26px 70px}header{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:24px}.brand{font-weight:900;letter-spacing:-1px;font-size:22px}.brand span{background:var(--yellow);padding:3px 7px}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;color:var(--muted);margin-top:30px}h1{font-size:42px;letter-spacing:-1.5px;line-height:1.1;margin:12px 0 15px}h2{font-size:24px;letter-spacing:-.6px;margin:36px 0 16px}h3{font-size:15px;margin-top:0}p{margin:8px 0}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:25px 0}.stat,.proof{padding:22px;background:white;border:1px solid var(--line);border-radius:10px}.stat strong{display:block;font-size:33px;letter-spacing:-1px}.stat small{color:var(--muted)}.notice{border-left:4px solid #bc8b12;background:#fff5d8;padding:18px 22px;border-radius:5px}.badge{display:inline-block;border-radius:5px;padding:3px 8px;font-size:11px;font-weight:700;letter-spacing:.3px}.ok{background:#e1f1e8;color:#21623d}.warn{background:#fff0c4;color:#78520c}.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.proof{min-width:0}pre{font:12px/1.6 Consolas,monospace;background:#f5f7f9;border:1px solid var(--line);border-radius:6px;padding:15px;overflow:auto;max-height:550px;white-space:pre-wrap;overflow-wrap:anywhere}details{border:1px solid var(--line);background:white;border-radius:8px;margin:10px 0;padding:14px 18px}summary{cursor:pointer;font-weight:600}summary .badge{margin-right:9px}table{width:100%;border-collapse:collapse;background:white;font-size:12px}th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{background:#eaf0f4;color:#516070;font-size:10px;text-transform:uppercase;letter-spacing:1px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}code{font-family:Consolas,monospace;font-size:12px}.meta{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;margin-top:30px;overflow-wrap:anywhere}@media(max-width:750px){.stats{grid-template-columns:1fr 1fr}.proof-grid{grid-template-columns:1fr}h1{font-size:32px}header{display:block}}@media print{body{background:white}.stat,.proof,details{break-inside:avoid}main{padding:20px}details pre{max-height:none}}
+</style><main><header><div class="brand">DOUBLE<span>BOLT</span></div><div class="muted">Web Services · Build 3<br>Actual API &amp; database execution</div></header><p class="eyebrow">FINAL BUILD VERIFICATION</p><h1>Clear results.<br>Recorded evidence.</h1><p class="muted">Postman collection executed using Newman. Session values and passwords are redacted.</p><div class="stats"><div class="stat"><strong>110</strong><small>HTTP requests executed</small></div><div class="stat"><strong>405 / 407</strong><small>collection assertions passed</small></div><div class="stat"><strong>20 / 20</strong><small>supplemental checks passed</small></div><div class="stat"><strong>26 / 26</strong><small>documented API operations exercised</small></div></div><div class="notice"><b>Live-service dependency:</b> One USD conversion request returned safe HTTP 502, accounting for two failed assertions. The subsequent real-service recovery check returned 200. Every other request assertion passed.</div><h2>Actual checkout and ownership responses</h2><div class="proof-grid"><article class="proof"><h3>71 | Own order and saved totals → 200</h3><p>Actual HTTP <b>200</b> · 10 ms</p><pre>{
+  &quot;id&quot;: 1,
+  &quot;user_id&quot;: 1,
+  &quot;status&quot;: &quot;Processing&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;part_id&quot;: 51,
+      &quot;name&quot;: &quot;Demo Checkout Part 1796268863073-46b676a7&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;unit_price&quot;: &quot;100.25&quot;,
+      &quot;line_total&quot;: &quot;200.50&quot;
+    }
+  ],
+  &quot;currency&quot;: &quot;CAD&quot;,
+  &quot;total&quot;: &quot;200.50&quot;
+}</pre></article><article class="proof"><h3>69 | Repeat checkout returns same order → 200</h3><p>Actual HTTP <b>200</b> · 9 ms</p><pre>{
+  &quot;message&quot;: &quot;Checkout already completed. Returning the existing order.&quot;,
+  &quot;id&quot;: &quot;1&quot;,
+  &quot;replayed&quot;: true
+}</pre></article><article class="proof"><h3>75 | Second user cannot view order → 403</h3><p>Actual HTTP <b>403</b> · 9 ms</p><pre>{
+  &quot;status&quot;: 403,
+  &quot;error&quot;: &quot;You are not allowed to access this order.&quot;
+}</pre></article></div><h2>Database, concurrency and failure evidence</h2><p class="muted">Expand a result to inspect actual HTTP responses and database query output.</p><details><summary><span class="badge ok">PASS</span> Session cookie protections</summary><pre>{
+  &quot;attributes&quot;: [
+    &quot;HttpOnly&quot;,
+    &quot;SameSite=Lax&quot;,
+    &quot;Path=/pcpartsstore&quot;
+  ],
+  &quot;secure_expected&quot;: false,
+  &quot;transport&quot;: &quot;isolated HTTP&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> T01 API row matches seeded database</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 200,
+    &quot;body&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;GeForce RTX 5060&quot;,
+      &quot;category&quot;: &quot;GPU&quot;,
+      &quot;brand_id&quot;: 1,
+      &quot;price&quot;: &quot;429.99&quot;,
+      &quot;description&quot;: &quot;Blackwell graphics card with 8GB GDDR7 memory for gaming and creative applications. Supports ray tracing and DLSS in supported software. Product image shows the MSI 5060 8G VENTUS 2X OC board variant.&quot;,
+      &quot;image_url&quot;: &quot;store/images/products/rtx-5060.webp&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:38 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;ea1fdbbbcde86cff&quot;
+    },
+    &quot;duration_ms&quot;: 8.97
+  },
+  &quot;database_tsv&quot;: &quot;id\tname\tcategory\tbrand_id\tprice\n1\tGeForce RTX 5060\tGPU\t1\t429.99\n&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> T08 customer write denied without mutation</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 403,
+    &quot;body&quot;: {
+      &quot;status&quot;: 403,
+      &quot;error&quot;: &quot;Admin permission required.&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:38 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Expires&quot;: &quot;Thu, 19 Nov 1981 08:52:00 GMT&quot;,
+      &quot;Cache-Control&quot;: &quot;no-store, no-cache, must-revalidate&quot;,
+      &quot;Pragma&quot;: &quot;no-cache&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;0f6bde50e79d5433&quot;
+    },
+    &quot;duration_ms&quot;: 7.34
+  },
+  &quot;before_tsv&quot;: &quot;COUNT(*)\n8\n&quot;,
+  &quot;after_tsv&quot;: &quot;COUNT(*)\n8\n&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> T08 missing CSRF denied without mutation</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 403,
+    &quot;body&quot;: {
+      &quot;status&quot;: 403,
+      &quot;error&quot;: &quot;Invalid or missing CSRF token.&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:38 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Expires&quot;: &quot;Thu, 19 Nov 1981 08:52:00 GMT&quot;,
+      &quot;Cache-Control&quot;: &quot;no-store, no-cache, must-revalidate&quot;,
+      &quot;Pragma&quot;: &quot;no-cache&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;78f5bb6cf65fd3c8&quot;
+    },
+    &quot;duration_ms&quot;: 8.2
+  },
+  &quot;before_tsv&quot;: &quot;COUNT(*)\n8\n&quot;,
+  &quot;after_tsv&quot;: &quot;COUNT(*)\n8\n&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> T07 forbidden profile update preserves row</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 403,
+    &quot;body&quot;: {
+      &quot;status&quot;: 403,
+      &quot;error&quot;: &quot;You are not allowed to update this user.&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:38 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Expires&quot;: &quot;Thu, 19 Nov 1981 08:52:00 GMT&quot;,
+      &quot;Cache-Control&quot;: &quot;no-store, no-cache, must-revalidate&quot;,
+      &quot;Pragma&quot;: &quot;no-cache&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;b9ff42fee8df4c4d&quot;
+    },
+    &quot;duration_ms&quot;: 7.83
+  },
+  &quot;before_tsv&quot;: &quot;first_name\tlast_name\temail\nadmin\tAccount\tadmin@example.com\n&quot;,
+  &quot;after_tsv&quot;: &quot;first_name\tlast_name\temail\nadmin\tAccount\tadmin@example.com\n&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> Invalid brand creation returns 409 and inserts nothing</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 409,
+    &quot;body&quot;: {
+      &quot;status&quot;: 409,
+      &quot;error&quot;: &quot;The selected brand is no longer available.&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:38 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Expires&quot;: &quot;Thu, 19 Nov 1981 08:52:00 GMT&quot;,
+      &quot;Cache-Control&quot;: &quot;no-store, no-cache, must-revalidate&quot;,
+      &quot;Pragma&quot;: &quot;no-cache&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;d17a8c2b7c82cf98&quot;
+    },
+    &quot;duration_ms&quot;: 8.48
+  },
+  &quot;before_tsv&quot;: &quot;COUNT(*)\n49\n&quot;,
+  &quot;after_tsv&quot;: &quot;COUNT(*)\n49\n&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> Invalid brand replacement returns 409 and preserves row</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 409,
+    &quot;body&quot;: {
+      &quot;status&quot;: 409,
+      &quot;error&quot;: &quot;The selected brand is no longer available.&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:38 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Expires&quot;: &quot;Thu, 19 Nov 1981 08:52:00 GMT&quot;,
+      &quot;Cache-Control&quot;: &quot;no-store, no-cache, must-revalidate&quot;,
+      &quot;Pragma&quot;: &quot;no-cache&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;ecc3b7c6f0be1dab&quot;
+    },
+    &quot;duration_ms&quot;: 8.34
+  },
+  &quot;before_tsv&quot;: &quot;id\tname\tcategory\tbrand_id\tprice\n1\tGeForce RTX 5060\tGPU\t1\t429.99\n&quot;,
+  &quot;after_tsv&quot;: &quot;id\tname\tcategory\tbrand_id\tprice\n1\tGeForce RTX 5060\tGPU\t1\t429.99\n&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> Mixed valid/missing checkout fully rolls back</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 409,
+    &quot;body&quot;: {
+      &quot;status&quot;: 409,
+      &quot;error&quot;: &quot;Part 2147483000 is no longer available. Review your cart.&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:38 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Expires&quot;: &quot;Thu, 19 Nov 1981 08:52:00 GMT&quot;,
+      &quot;Cache-Control&quot;: &quot;no-store, no-cache, must-revalidate&quot;,
+      &quot;Pragma&quot;: &quot;no-cache&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;08dd38c2535e9740&quot;
+    },
+    &quot;duration_ms&quot;: 8.53
+  },
+  &quot;database_tsv&quot;: &quot;orders_left\n0\norphan_items\n0\n&quot;,
+  &quot;checkout_key&quot;: &quot;qa-rollback-1796268938986508292&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> Corrected retry can reuse failed transaction key</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 201,
+    &quot;body&quot;: {
+      &quot;message&quot;: &quot;Order placed successfully.&quot;,
+      &quot;id&quot;: &quot;14&quot;,
+      &quot;replayed&quot;: false
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:39 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Expires&quot;: &quot;Thu, 19 Nov 1981 08:52:00 GMT&quot;,
+      &quot;Pragma&quot;: &quot;no-cache&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Cache-Control&quot;: &quot;no-store&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;6be4b4c01891a4c8&quot;
+    },
+    &quot;duration_ms&quot;: 7.59
+  },
+  &quot;checkout_key&quot;: &quot;qa-rollback-1796268938986508292&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> Concurrent identical checkout creates one order</summary><pre>{
+  &quot;responses&quot;: [
+    {
+      &quot;started_at_utc&quot;: &quot;2026-12-03T03:35:39.445247+00:00&quot;,
+      &quot;status&quot;: 200,
+      &quot;body&quot;: {
+        &quot;message&quot;: &quot;Checkout already completed. Returning the existing order.&quot;,
+        &quot;id&quot;: &quot;15&quot;,
+        &quot;replayed&quot;: true
+      },
+      &quot;headers&quot;: {
+        &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+        &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:39 GMT&quot;,
+        &quot;Connection&quot;: &quot;close&quot;,
+        &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+        &quot;Expires&quot;: &quot;Thu, 19 Nov 1981 08:52:00 GMT&quot;,
+        &quot;Pragma&quot;: &quot;no-cache&quot;,
+        &quot;Content-Type&quot;: &quot;application/json&quot;,
+        &quot;Cache-Control&quot;: &quot;no-store&quot;,
+        &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+        &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+        &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+        &quot;X-Request-ID&quot;: &quot;2fec7475d3b3c8f7&quot;
+      },
+      &quot;duration_ms&quot;: 16.28
+    },
+    {
+      &quot;started_at_utc&quot;: &quot;2026-12-03T03:35:39.445421+00:00&quot;,
+      &quot;status&quot;: 201,
+      &quot;body&quot;: {
+        &quot;message&quot;: &quot;Order placed successfully.&quot;,
+        &quot;id&quot;: &quot;15&quot;,
+        &quot;replayed&quot;: false
+      },
+      &quot;headers&quot;: {
+        &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+        &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:39 GMT&quot;,
+        &quot;Connection&quot;: &quot;close&quot;,
+        &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+        &quot;Expires&quot;: &quot;Thu, 19 Nov 1981 08:52:00 GMT&quot;,
+        &quot;Pragma&quot;: &quot;no-cache&quot;,
+        &quot;Content-Type&quot;: &quot;application/json&quot;,
+        &quot;Cache-Control&quot;: &quot;no-store&quot;,
+        &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+        &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+        &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+        &quot;X-Request-ID&quot;: &quot;aba575d13ebdcba5&quot;
+      },
+      &quot;duration_ms&quot;: 8.57
+    }
+  ],
+  &quot;database_tsv&quot;: &quot;id\tuser_id\tcheckout_key\n15\t1\tqa-concurrent-1796268939440976588\norders_created\n1\norder_id\tpart_id\tquantity\tunit_price\n15\t1\t1\t429.99\n&quot;,
+  &quot;independent_sessions&quot;: true,
+  &quot;checkout_key&quot;: &quot;qa-concurrent-1796268939440976588&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> Customer may delete own empty legacy fixture</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 200,
+    &quot;body&quot;: {
+      &quot;message&quot;: &quot;Order removed successfully&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:39 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Expires&quot;: &quot;Thu, 19 Nov 1981 08:52:00 GMT&quot;,
+      &quot;Cache-Control&quot;: &quot;no-store, no-cache, must-revalidate&quot;,
+      &quot;Pragma&quot;: &quot;no-cache&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;06f9176d43e42743&quot;
+    },
+    &quot;duration_ms&quot;: 7.55
+  },
+  &quot;database_tsv&quot;: &quot;rows_left\n0\n&quot;,
+  &quot;fixture_order_id&quot;: &quot;17&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> Database lock timeout returns 503 and rolls back</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 503,
+    &quot;body&quot;: {
+      &quot;status&quot;: 503,
+      &quot;error&quot;: &quot;Checkout is temporarily busy. Retry with the same checkout key.&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:40 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Expires&quot;: &quot;Thu, 19 Nov 1981 08:52:00 GMT&quot;,
+      &quot;Cache-Control&quot;: &quot;no-store, no-cache, must-revalidate&quot;,
+      &quot;Pragma&quot;: &quot;no-cache&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Retry-After&quot;: &quot;1&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;f8c9907008709224&quot;
+    },
+    &quot;duration_ms&quot;: 1009.17
+  },
+  &quot;database_tsv&quot;: &quot;orders_left\n0\n&quot;,
+  &quot;checkout_key&quot;: &quot;qa-lock-timeout-1796268939517634297&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> Retry after lock release succeeds with same key</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 201,
+    &quot;body&quot;: {
+      &quot;message&quot;: &quot;Order placed successfully.&quot;,
+      &quot;id&quot;: &quot;19&quot;,
+      &quot;replayed&quot;: false
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:40 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Expires&quot;: &quot;Thu, 19 Nov 1981 08:52:00 GMT&quot;,
+      &quot;Pragma&quot;: &quot;no-cache&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Cache-Control&quot;: &quot;no-store&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;c306a723484cd03a&quot;
+    },
+    &quot;duration_ms&quot;: 12.94
+  },
+  &quot;checkout_key&quot;: &quot;qa-lock-timeout-1796268939517634297&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> External malformed returns safe 502</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 502,
+    &quot;body&quot;: {
+      &quot;status&quot;: 502,
+      &quot;error&quot;: &quot;Exchange rate service unavailable. Please try again later.&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:40 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;e2402ab64b6e764b&quot;
+    },
+    &quot;duration_ms&quot;: 10.17
+  },
+  &quot;fixture_case&quot;: &quot;malformed&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> External negative returns safe 502</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 502,
+    &quot;body&quot;: {
+      &quot;status&quot;: 502,
+      &quot;error&quot;: &quot;Exchange rate service unavailable. Please try again later.&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:40 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;9383860f53b392dd&quot;
+    },
+    &quot;duration_ms&quot;: 7.43
+  },
+  &quot;fixture_case&quot;: &quot;negative&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> External ratelimit returns safe 502</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 502,
+    &quot;body&quot;: {
+      &quot;status&quot;: 502,
+      &quot;error&quot;: &quot;Exchange rate service unavailable. Please try again later.&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:40 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;51ece6fa8cd2817e&quot;
+    },
+    &quot;duration_ms&quot;: 9.8
+  },
+  &quot;fixture_case&quot;: &quot;ratelimit&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> External slow returns safe 502</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 502,
+    &quot;body&quot;: {
+      &quot;status&quot;: 502,
+      &quot;error&quot;: &quot;Exchange rate service unavailable. Please try again later.&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:45 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;6b839854c8f5c871&quot;
+    },
+    &quot;duration_ms&quot;: 5012.71
+  },
+  &quot;fixture_case&quot;: &quot;slow&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> External connection-refused returns safe 502</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 502,
+    &quot;body&quot;: {
+      &quot;status&quot;: 502,
+      &quot;error&quot;: &quot;Exchange rate service unavailable. Please try again later.&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:45 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;1743efaf6d8f868f&quot;
+    },
+    &quot;duration_ms&quot;: 8.22
+  },
+  &quot;fixture_case&quot;: &quot;connection-refused&quot;
+}</pre></details><details><summary><span class="badge ok">PASS</span> Restored real Frankfurter service returns 200</summary><pre>{
+  &quot;response&quot;: {
+    &quot;status&quot;: 200,
+    &quot;body&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;GeForce RTX 5060&quot;,
+      &quot;original_currency&quot;: &quot;CAD&quot;,
+      &quot;original_price&quot;: &quot;429.99&quot;,
+      &quot;target_currency&quot;: &quot;USD&quot;,
+      &quot;exchange_rate&quot;: 0.70142,
+      &quot;converted_price&quot;: &quot;301.60&quot;,
+      &quot;rate_date&quot;: &quot;2026-12-03&quot;,
+      &quot;rate_source&quot;: &quot;Frankfurter&quot;
+    },
+    &quot;headers&quot;: {
+      &quot;Host&quot;: &quot;127.0.0.1:18080&quot;,
+      &quot;Date&quot;: &quot;Thu, 03 Dec 2026 03:35:49 GMT&quot;,
+      &quot;Connection&quot;: &quot;close&quot;,
+      &quot;X-Powered-By&quot;: &quot;PHP/8.4.27&quot;,
+      &quot;Content-Type&quot;: &quot;application/json&quot;,
+      &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+      &quot;Access-Control-Allow-Methods&quot;: &quot;GET, POST, PUT, PATCH, DELETE, OPTIONS&quot;,
+      &quot;Access-Control-Allow-Headers&quot;: &quot;Content-Type, Accept, Authorization&quot;,
+      &quot;X-Request-ID&quot;: &quot;89433492e1137ab0&quot;
+    },
+    &quot;duration_ms&quot;: 3332.34
+  },
+  &quot;service_source_restored&quot;: true
+}</pre></details><details><summary><span class="badge ok">PASS</span> Seeded passwords stored as hashes</summary><pre>{
+  &quot;database_tsv&quot;: &quot;id\trole\thash_format\n1\tcustomer\tbcrypt\n2\tadmin\tbcrypt\n&quot;
+}</pre></details><h2>Full request results</h2><div class="table-wrap"><table><thead><tr><th>Request</th><th>Method</th><th>HTTP</th><th>Assertions</th><th>Duration</th></tr></thead><tbody><tr><td>01 | API running → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>88 ms</td></tr><tr><td>02 | T03: parts list and pagination → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>24 ms</td></tr><tr><td>03 | T01: existing part matches list → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>13 ms</td></tr><tr><td>04 | T02: missing part → 404</td><td><code>GET</code></td><td>404</td><td><span class="badge ok">PASS</span></td><td>11 ms</td></tr><tr><td>05 | T04: empty search result → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>12 ms</td></tr><tr><td>06 | T05: invalid sort → 400</td><td><code>GET</code></td><td>400</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>07 | Unknown query parameter → 400</td><td><code>GET</code></td><td>400</td><td><span class="badge ok">PASS</span></td><td>11 ms</td></tr><tr><td>08 | Search and category filter → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>13 ms</td></tr><tr><td>09 | Brands list → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>18 ms</td></tr><tr><td>10 | Brand detail → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>11 | Missing brand → 404</td><td><code>GET</code></td><td>404</td><td><span class="badge ok">PASS</span></td><td>14 ms</td></tr><tr><td>12 | T06: anonymous orders → 401</td><td><code>GET</code></td><td>401</td><td><span class="badge ok">PASS</span></td><td>13 ms</td></tr><tr><td>13 | Anonymous session → 401</td><td><code>GET</code></td><td>401</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>14 | Anonymous brand write → 401</td><td><code>POST</code></td><td>401</td><td><span class="badge ok">PASS</span></td><td>11 ms</td></tr><tr><td>15 | Unknown endpoint → 404</td><td><code>GET</code></td><td>404</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>16 | Unsupported method → 405</td><td><code>PUT</code></td><td>405</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>17 | Accept XML rejected → 406</td><td><code>GET</code></td><td>406</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>18 | XML request body rejected → 415</td><td><code>POST</code></td><td>415</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>19 | Malformed JSON → 400</td><td><code>POST</code></td><td>400</td><td><span class="badge ok">PASS</span></td><td>20 ms</td></tr><tr><td>20 | Missing login fields → 422</td><td><code>POST</code></td><td>422</td><td><span class="badge ok">PASS</span></td><td>11 ms</td></tr><tr><td>21 | Wrong password → 401</td><td><code>POST</code></td><td>401</td><td><span class="badge ok">PASS</span></td><td>223 ms</td></tr><tr><td>22 | Invalid registration email → 422</td><td><code>POST</code></td><td>422</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>23 | Short password → 422</td><td><code>POST</code></td><td>422</td><td><span class="badge ok">PASS</span></td><td>11 ms</td></tr><tr><td>24 | Register second customer → 201</td><td><code>POST</code></td><td>201</td><td><span class="badge ok">PASS</span></td><td>233 ms</td></tr><tr><td>25 | Duplicate email rejected → 409</td><td><code>POST</code></td><td>409</td><td><span class="badge ok">PASS</span></td><td>278 ms</td></tr><tr><td>26 | Disposable account for DELETE demonstration → 201</td><td><code>POST</code></td><td>201</td><td><span class="badge ok">PASS</span></td><td>225 ms</td></tr><tr><td>27 | Customer login → 200</td><td><code>POST</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>221 ms</td></tr><tr><td>28 | Admin login → 200</td><td><code>POST</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>238 ms</td></tr><tr><td>29 | Second customer login → 200</td><td><code>POST</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>214 ms</td></tr><tr><td>30 | Restore customer session → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>11 ms</td></tr><tr><td>31 | Restore independent admin session → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>32 | Own user detail → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>33 | T07: another customer profile denied → 403</td><td><code>GET</code></td><td>403</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>34 | Other profile update denied → 403</td><td><code>PATCH</code></td><td>403</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>35 | Customer cannot list all users → 403</td><td><code>GET</code></td><td>403</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>36 | Customer cannot delete users → 403</td><td><code>DELETE</code></td><td>403</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>37 | Cannot promote own role → 422</td><td><code>PATCH</code></td><td>422</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>38 | Own profile update → 200</td><td><code>PATCH</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>39 | Profile update persisted → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>12 ms</td></tr><tr><td>40 | Restore original profile name → 200</td><td><code>PATCH</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>41 | T08: customer brand write denied → 403</td><td><code>POST</code></td><td>403</td><td><span class="badge ok">PASS</span></td><td>12 ms</td></tr><tr><td>42 | T08: admin missing CSRF denied → 403</td><td><code>POST</code></td><td>403</td><td><span class="badge ok">PASS</span></td><td>13 ms</td></tr><tr><td>43 | T08: admin incorrect CSRF denied → 403</td><td><code>POST</code></td><td>403</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>44 | T08: valid admin creates brand → 201</td><td><code>POST</code></td><td>201</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>45 | Admin PATCH brand → 200</td><td><code>PATCH</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>46 | Admin PUT brand → 200</td><td><code>PUT</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>47 | Brand replacement persisted → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>8 ms</td></tr><tr><td>48 | Invalid brand input → 422</td><td><code>POST</code></td><td>422</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>49 | Admin creates disposable part → 201</td><td><code>POST</code></td><td>201</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>50 | Referenced brand deletion blocked → 409</td><td><code>DELETE</code></td><td>409</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>51 | Referenced brand still exists → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>52 | Referenced part still exists → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>53 | Admin PATCH part price → 200</td><td><code>PATCH</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>54 | Admin PUT part → 200</td><td><code>PUT</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>55 | Part replacement persisted → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>8 ms</td></tr><tr><td>56 | Part price validation → 422</td><td><code>POST</code></td><td>422</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>57 | Nonexistent brand rejected on creation → 409</td><td><code>POST</code></td><td>409</td><td><span class="badge ok">PASS</span></td><td>8 ms</td></tr><tr><td>57b | Nonexistent brand rejected on replacement → 409</td><td><code>PUT</code></td><td>409</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>57c | Rejected replacement preserves original row → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>8 ms</td></tr><tr><td>58 | Admin deletes disposable part → 200</td><td><code>DELETE</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>59 | Deleted part is missing → 404</td><td><code>GET</code></td><td>404</td><td><span class="badge ok">PASS</span></td><td>12 ms</td></tr><tr><td>60 | Admin lists users → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>61 | Admin reads another user → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>62 | Admin deletes disposable user → 200</td><td><code>DELETE</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>8 ms</td></tr><tr><td>63 | Deleted user missing → 404</td><td><code>GET</code></td><td>404</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>64 | Admin creates a deletable brand → 201</td><td><code>POST</code></td><td>201</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>65 | Admin deletes unreferenced brand → 200</td><td><code>DELETE</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>66 | Deleted brand is missing → 404</td><td><code>GET</code></td><td>404</td><td><span class="badge ok">PASS</span></td><td>8 ms</td></tr><tr><td>67 | Create checkout-only component → 201</td><td><code>POST</code></td><td>201</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>68 | Checkout creates one order → 201</td><td><code>POST</code></td><td>201</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>69 | Repeat checkout returns same order → 200</td><td><code>POST</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>70 | Same key with changed cart rejected → 409</td><td><code>POST</code></td><td>409</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>71 | Own order and saved totals → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>72 | Customer orders list → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>73 | Empty order status filter → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>74 | Customer cannot change order status → 403</td><td><code>PATCH</code></td><td>403</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>75 | Second user cannot view order → 403</td><td><code>GET</code></td><td>403</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>76 | Second user cannot delete order → 403</td><td><code>DELETE</code></td><td>403</td><td><span class="badge ok">PASS</span></td><td>8 ms</td></tr><tr><td>77 | Own order with items cannot be deleted → 409</td><td><code>DELETE</code></td><td>409</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>78 | Order remains after rejected deletion → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>79 | Reject supplied owner or price → 422</td><td><code>POST</code></td><td>422</td><td><span class="badge ok">PASS</span></td><td>8 ms</td></tr><tr><td>80 | Reject empty cart → 422</td><td><code>POST</code></td><td>422</td><td><span class="badge ok">PASS</span></td><td>8 ms</td></tr><tr><td>81 | Reject duplicate item IDs → 422</td><td><code>POST</code></td><td>422</td><td><span class="badge ok">PASS</span></td><td>8 ms</td></tr><tr><td>82 | Reject zero quantity → 422</td><td><code>POST</code></td><td>422</td><td><span class="badge ok">PASS</span></td><td>7 ms</td></tr><tr><td>83 | Missing item rolls back entire checkout → 409</td><td><code>POST</code></td><td>409</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>84 | Corrected retry succeeds with failed key → 201</td><td><code>POST</code></td><td>201</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>85 | Admin changes current component price → 200</td><td><code>PATCH</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>86 | Historical order total stays unchanged → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>87 | Restore demo component price → 200</td><td><code>PATCH</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>88 | Purchased component deletion blocked → 409</td><td><code>DELETE</code></td><td>409</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>89 | Admin can read customer order → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>90 | Admin updates order status → 200</td><td><code>PATCH</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>91 | Customer sees saved status → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>92 | Admin filters orders → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>93 | Cannot delete customer with orders → 409</td><td><code>DELETE</code></td><td>409</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>94 | Missing order → 404</td><td><code>GET</code></td><td>404</td><td><span class="badge ok">PASS</span></td><td>8 ms</td></tr><tr><td>95 | Invalid order ID → 400</td><td><code>GET</code></td><td>400</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>96 | Invalid order status → 422</td><td><code>PATCH</code></td><td>422</td><td><span class="badge ok">PASS</span></td><td>8 ms</td></tr><tr><td>97 | CAD to USD conversion → 200</td><td><code>GET</code></td><td>502</td><td><span class="badge warn">REVIEW</span></td><td>3020 ms</td></tr><tr><td>98 | Unsupported currency → 400</td><td><code>GET</code></td><td>400</td><td><span class="badge ok">PASS</span></td><td>15 ms</td></tr><tr><td>99 | Missing part conversion → 404</td><td><code>GET</code></td><td>404</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>100 | Conversion does not mutate CAD price → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>101 | Logout denied without CSRF → 403</td><td><code>POST</code></td><td>403</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>102 | Session remains after rejected logout → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>10 ms</td></tr><tr><td>103 | Customer logout → 200</td><td><code>POST</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>11 ms</td></tr><tr><td>104 | Old customer cookie now rejected → 401</td><td><code>GET</code></td><td>401</td><td><span class="badge ok">PASS</span></td><td>8 ms</td></tr><tr><td>105 | Admin session is still separate → 200</td><td><code>GET</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>8 ms</td></tr><tr><td>106 | Second customer logout → 200</td><td><code>POST</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>17 ms</td></tr><tr><td>107 | Admin logout → 200</td><td><code>POST</code></td><td>200</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr><tr><td>108 | Old admin cookie now rejected → 401</td><td><code>GET</code></td><td>401</td><td><span class="badge ok">PASS</span></td><td>9 ms</td></tr></tbody></table></div><div class="meta"><b>Execution:</b> 2026-12-03T03:34:23.052000+00:00 to 2026-12-03T03:34:30.269000+00:00<br><b>Environment:</b> Debian 13 · PHP 8.4.27 · MariaDB 11.8.9 · Newman 6.2.3 · isolated PHP development server.<br><b>Assessed application commit:</b> dfcf55b69aac5a7cab68ec54c93964f40cf303d1<br><b>Original source base:</b> 07606c8b2038426b2be125b390396d7678dcfd14<br><b>Assessed controller SHA-256:</b> 81f346fdec4915f27b5176496395732b3de7ca2aea9f05b1f8afc2282f45b713<br>Windows/Wampoon, browser appearance and deployed-server behavior were not validated in this API run. No deliberate deadlock was injected. See results.json for the machine-readable record.</div></main></html>

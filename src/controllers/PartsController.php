@@ -268,7 +268,19 @@ class PartsController
         }
 
         // Save trimmed text values
-        $id = $this->partsModel->createPart($input);
+        try {
+            $id = $this->partsModel->createPart($input);
+        } catch (PDOException $exception) {
+            if ((int) ($exception->errorInfo[1] ?? 0) !== 1452) {
+                throw $exception;
+            }
+
+            return sendError(
+                $this->responseFactory,
+                409,
+                'The selected brand is no longer available.'
+            );
+        }
 
         $response->getBody()->write(json_encode([
             'message' => 'New PC part added',
@@ -437,7 +449,19 @@ class PartsController
         }
 
         // Update parts based on inputs
-        $this->partsModel->replacePart($partId, $input);
+        try {
+            $this->partsModel->replacePart($partId, $input);
+        } catch (PDOException $exception) {
+            if ((int) ($exception->errorInfo[1] ?? 0) !== 1452) {
+                throw $exception;
+            }
+
+            return sendError(
+                $this->responseFactory,
+                409,
+                'The selected brand is no longer available.'
+            );
+        }
 
         // Fetch updated part data using GET method
         $updatedPart = $this->partsModel->findPart($partId);
@@ -539,3 +563,4 @@ class PartsController
         return $response->withHeader('Content-Type', 'application/json');
     }
 }
+
