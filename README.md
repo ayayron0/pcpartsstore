@@ -36,11 +36,12 @@ Adjust the URLs and API base path if you use a different project folder or port.
 ## Demo accounts
 
 These accounts are included in the clean seed and are for local course demonstrations.
+Enter your local passwords in the Postman environment; the shared template leaves them blank.
 
-| Role | Email | Password |
-| --- | --- | --- |
-| Customer | customer1@example.com | Customer1!2026 |
-| Admin | admin@example.com | Admin!2026 |
+| Role | Email |
+| --- | --- |
+| Customer | customer1@example.com |
+| Admin | admin@example.com |
 
 Passwords are stored as bcrypt hashes. The seed includes 48 products across GPU,
 CPU, Motherboard, RAM, Storage, PC Case, PSU and Cooling categories, with seven
@@ -109,7 +110,9 @@ Commit the SQL seed, product images, source files and Composer lockfile.
 - [Postman local environment](docs/postman/DoubleBolt.local.postman_environment.json)
 
 Import both Postman files, select **DoubleBolt — Wampoon local**, and run folders
-00–08 in order. The collection uses separate sessions and captures IDs/CSRF values.
+00–08 in order. First fill the blank customer/admin password fields and choose a
+local temporary demo password in the environment. The collection uses separate
+sessions and captures IDs/CSRF values.
 It creates synthetic demo records without resetting the database. The older `client/`
 pages are testing tools; `store/` is the customer storefront.
 
